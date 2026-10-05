@@ -3,11 +3,9 @@ import path from "node:path";
 import sharp from "sharp";
 
 const splashBackground = { r: 11, g: 11, b: 10, alpha: 1 };
-const iconBackground = { r: 255, g: 255, b: 255, alpha: 1 };
-const splashSource = path.resolve("public/del-piano-logo.png");
-const iconSource = path.resolve("public/del-piano-logo.png");
+const splashSource = path.resolve("public/iannonebarber-logo-white.png");
+const iconSource = path.resolve("public/logo-pwa-frontend.png");
 const destination = path.resolve("public/apple-splash");
-const publicIcon = path.resolve("public/del-piano-icon.png");
 const appIcon = path.resolve("src/app/icon.png");
 const appleIcon = path.resolve("src/app/apple-icon.png");
 
@@ -27,10 +25,9 @@ const screens = [
 
 await mkdir(destination, { recursive: true });
 const trimmedSplashLogo = await sharp(splashSource).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-const trimmedIconLogo = await sharp(iconSource).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
 
 for (const [name, width, height] of screens) {
-  const logoWidth = Math.round(width * 0.52);
+  const logoWidth = Math.round(width * 0.76);
   const logo = await sharp(trimmedSplashLogo).resize({ width: logoWidth, withoutEnlargement: false }).png().toBuffer();
   const { height: logoHeight = 0 } = await sharp(logo).metadata();
   const left = Math.round((width - logoWidth) / 2);
@@ -43,13 +40,10 @@ for (const [name, width, height] of screens) {
 }
 
 const iconSize = 512;
-const iconLogoWidth = 350;
-const iconLogo = await sharp(trimmedIconLogo).resize({ width: iconLogoWidth, withoutEnlargement: false }).png().toBuffer();
-const { height: iconLogoHeight = 0 } = await sharp(iconLogo).metadata();
-const icon = await sharp({ create: { width: iconSize, height: iconSize, channels: 4, background: iconBackground } })
-  .composite([{ input: iconLogo, left: Math.round((iconSize - iconLogoWidth) / 2), top: Math.round((iconSize - iconLogoHeight) / 2) }])
+const icon = await sharp(iconSource)
+  .resize(iconSize, iconSize, { fit: "cover" })
   .png({ compressionLevel: 9, adaptiveFiltering: true })
   .toBuffer();
 
-await Promise.all([writeFile(publicIcon, icon), writeFile(appIcon, icon), writeFile(appleIcon, icon)]);
-console.log(`Generated ${screens.length} iOS launch screens and Del Piano Luxury app icons`);
+await Promise.all([writeFile(appIcon, icon), writeFile(appleIcon, icon)]);
+console.log(`Generated ${screens.length} iOS launch screens and Iannone Barber app icons`);

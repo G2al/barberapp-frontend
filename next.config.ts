@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "admin.gabrieledelpianobarber.it",
+        hostname: "admin.iannonebarber.it",
         pathname: "/storage/**",
         search: "",
       },

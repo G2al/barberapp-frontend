@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 export type BrandLoaderPhase = "loading" | "complete" | "exit";
 
 export function BrandLoader({
-  label = "Apertura Del Piano Luxury...",
+  label = "Apertura Iannone Barber...",
   completeLabel = "Pronto",
   phase = "loading",
 }: {
@@ -40,8 +40,8 @@ export function BrandLoader({
           className="relative mb-5 size-44"
         >
           <Image
-            src="/del-piano-logo.png"
-            alt="Del Piano Luxury"
+            src="/iannonebarber-logo-white.png"
+            alt="Iannone Barber"
             fill
             sizes="176px"
             className="object-contain"
@@ -59,7 +59,7 @@ export function BrandLoader({
           aria-valuenow={isReady ? 100 : undefined}
         >
           <motion.div
-            className="h-full rounded-full bg-amber-300 shadow-[0_0_14px_rgba(217,165,33,.45)]"
+            className="h-full rounded-full bg-amber-300 shadow-[0_0_14px_rgba(59,130,246,.45)]"
             initial={{ width: "4%" }}
             animate={{ width: isReady ? "100%" : "82%" }}
             transition={{ duration: isReady ? 0.3 : 1.15, ease: [0.22, 1, 0.36, 1] }}

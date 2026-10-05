@@ -41,7 +41,7 @@ export async function api<T>(endpoint: string, options: Options = {}): Promise<T
   if (!response.ok) {
     if (response.status === 401 && options.auth !== false && token && authStorage.getToken() === token) {
       authStorage.clear();
-      window.dispatchEvent(new Event("delpiano:unauthorized"));
+      window.dispatchEvent(new Event("iannonebarber:unauthorized"));
     }
     throw new ApiError(response.status, payload, messageFrom(payload, response.status));
   }

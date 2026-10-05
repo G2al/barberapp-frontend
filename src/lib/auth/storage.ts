@@ -1,7 +1,7 @@
 import type { User } from "@/types";
 
-const TOKEN_KEY = "delpiano_token";
-const USER_KEY = "delpiano_user";
+const TOKEN_KEY = "iannonebarber_token";
+const USER_KEY = "iannonebarber_user";
 
 const isBrowser = () => typeof window !== "undefined";
 
