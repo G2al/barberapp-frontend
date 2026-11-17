@@ -42,9 +42,9 @@ export function InstallGuide() {
 
   return <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="install-guide mt-4 rounded-[1.75rem] border border-white/10 bg-zinc-950/90 p-5 shadow-2xl backdrop-blur-sm" aria-labelledby="install-guide-title">
     <header>
-      <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-amber-300">Portala sempre con te</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-brand-red">Portala sempre con te</p>
       <h2 id="install-guide-title" className="mt-1.5 text-lg font-semibold">Come installare la nostra app</h2>
-      <p className="mt-1 text-xs leading-5 text-zinc-400">Con quale browser hai aperto Del Piano Luxury?</p>
+      <p className="mt-1 text-xs leading-5 text-zinc-400">Con quale browser hai aperto Ciro Expo Barber?</p>
     </header>
 
     <div role="tablist" aria-label="Scegli il browser" className="mt-4 grid grid-cols-3 gap-2">
@@ -71,7 +71,7 @@ export function InstallGuide() {
 
     <div className="mt-4 space-y-2">
       <Faq title="Cos’è un browser?">È l’app che usi per aprire un sito internet, come Safari, Chrome o Edge.</Faq>
-      <Faq title="Perché installare da qui?">Del Piano Luxury è una Progressive Web App: occupa poco spazio, si aggiorna automaticamente e si apre come un’app normale.</Faq>
+      <Faq title="Perché installare da qui?">Ciro Expo Barber è una Progressive Web App: occupa poco spazio, si aggiorna automaticamente e si apre come un’app normale.</Faq>
       <Faq title="La PWA è un’app vera?">Sì. Dopo averla aggiunta alla schermata Home puoi aprirla direttamente come una normale applicazione.</Faq>
       <Faq title="Devo aggiornarla manualmente?">No. La versione più recente viene caricata automaticamente.</Faq>
     </div>
@@ -81,7 +81,7 @@ export function InstallGuide() {
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#25D366] text-zinc-950"><MessageCircle className="size-5" /></span>
         <div className="min-w-0"><p className="text-sm font-semibold">Hai difficoltà?</p><p className="mt-1 text-xs leading-5 text-zinc-400">Contattami su WhatsApp: risolveremo il tuo problema in meno di un secondo.</p></div>
       </div>
-      <a href={`https://wa.me/393296430362?text=${encodeURIComponent("Ciao, ho bisogno di aiuto per installare l'app Del Piano Luxury.")}`} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-semibold text-zinc-950 transition hover:brightness-105"><MessageCircle className="size-4" />Scrivimi su WhatsApp</a>
+      <a href={`https://wa.me/393296430362?text=${encodeURIComponent("Ciao, ho bisogno di aiuto per installare l'app Ciro Expo Barber.")}`} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-semibold text-zinc-950 transition hover:brightness-105"><MessageCircle className="size-4" />Scrivimi su WhatsApp</a>
     </div>
   </motion.section>;
 }

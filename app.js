@@ -13,10 +13,10 @@ application
   .prepare()
   .then(() => {
     createServer((request, response) => handle(request, response)).listen(port, () => {
-      console.log(`Del Piano Luxury ready on port ${port}`);
+      console.log(`Ciro Expo Barber ready on port ${port}`);
     });
   })
   .catch((error) => {
-    console.error("Unable to start Del Piano Luxury", error);
+    console.error("Unable to start Ciro Expo Barber", error);
     process.exit(1);
   });

@@ -1,7 +1,7 @@
 import type { User } from "@/types";
 
-const TOKEN_KEY = "delpiano_token";
-const USER_KEY = "delpiano_user";
+const TOKEN_KEY = "ciroexpo_token";
+const USER_KEY = "ciroexpo_user";
 
 const isBrowser = () => typeof window !== "undefined";
 

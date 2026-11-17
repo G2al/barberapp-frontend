@@ -10,13 +10,13 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Del Piano Luxury", template: "%s · Del Piano Luxury" },
-  description: "Prenota da Del Piano Luxury e scopri prodotti e servizi dedicati al tuo stile.",
-  applicationName: "Del Piano Luxury",
+  title: { default: "Ciro Expo Barber", template: "%s · Ciro Expo Barber" },
+  description: "Prenota da Ciro Expo Barber e scopri prodotti e servizi dedicati al tuo stile.",
+  applicationName: "Ciro Expo Barber",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Del Piano Luxury",
+    title: "Ciro Expo Barber",
     startupImage: [
       { url: "/apple-splash/iphone-5.png", media: "(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" },
       { url: "/apple-splash/iphone-se.png", media: "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" },

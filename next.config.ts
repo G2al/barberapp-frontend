@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.3"],
@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "admin.gabrieledelpianobarber.it",
+        hostname: "admin.ciroexpoapp.it",
         pathname: "/storage/**",
         search: "",
       },
