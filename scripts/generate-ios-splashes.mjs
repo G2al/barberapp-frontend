@@ -4,8 +4,6 @@ import sharp from "sharp";
 
 const splashBackground = { r: 11, g: 11, b: 10, alpha: 1 };
 const splashSource = path.resolve("public/ciro-expo-logo.png");
-// Square logo on black background, used as-is for PWA/app icons.
-const iconSource = path.resolve("assets/ciro-expo-icon-source.png");
 const destination = path.resolve("public/apple-splash");
 const publicIcon = path.resolve("public/ciro-expo-icon.png");
 const appIcon = path.resolve("src/app/icon.png");
@@ -42,7 +40,13 @@ for (const [name, width, height] of screens) {
 }
 
 const iconSize = 512;
-const icon = await sharp(iconSource).resize(iconSize, iconSize, { fit: "cover" }).png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
+const iconLogoSize = 400; // keeps the logo inside the maskable safe zone
+const iconLogo = await sharp(trimmedSplashLogo).resize(iconLogoSize, iconLogoSize, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+const offset = Math.round((iconSize - iconLogoSize) / 2);
+const icon = await sharp({ create: { width: iconSize, height: iconSize, channels: 4, background: splashBackground } })
+  .composite([{ input: iconLogo, left: offset, top: offset }])
+  .png({ compressionLevel: 9, adaptiveFiltering: true })
+  .toBuffer();
 
 await Promise.all([writeFile(publicIcon, icon), writeFile(appIcon, icon), writeFile(appleIcon, icon)]);
 console.log(`Generated ${screens.length} iOS launch screens and Ciro Expo Barber app icons`);
