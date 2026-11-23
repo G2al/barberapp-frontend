@@ -20,7 +20,7 @@ export function HomeDashboard() {
   const next = bookings.data?.bookings.filter((booking) => ["pending", "confirmed"].includes(booking.status) && bookingDate(booking.date, booking.time) >= now).sort((first, second) => +bookingDate(first.date, first.time) - +bookingDate(second.date, second.time))[0];
   const shopPhone = "+39 331 718 9966";
   // Shop details supplied for the Ciro Expo Barber branch.
-  const shopAddress = "Via Colonne, 9A, 80017 Melito di Napoli NA";
+  const shopAddress = "Via Madonna delle Grazie, 80014 Giugliano in Campania NA";
   const whatsappPhone = shopPhone.replace(/\D/g, "");
   const whatsappUrl = whatsappPhone ? `https://wa.me/${whatsappPhone}?text=${encodeURIComponent("Ciao Ciro Expo Barber, vorrei ricevere alcune informazioni.")}` : "";
   const mapsUrl = shopAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shopAddress)}` : "";
@@ -46,7 +46,7 @@ export function HomeDashboard() {
           <Image src="/ciro-expo-logo.png" alt="Logo Ciro Expo Barber" fill sizes="64px" className="object-contain" />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-brand-red">Il tuo barber shop</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-brand-blue">Il tuo barber shop</p>
           <h2 className="mt-1 text-lg font-semibold">Ciro Expo Barber</h2>
           {shopPhone && <p className="mt-1 text-xs text-zinc-500">{shopPhone}</p>}
         </div>

@@ -42,7 +42,7 @@ export function InstallGuide() {
 
   return <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="install-guide mt-4 rounded-[1.75rem] border border-white/10 bg-zinc-950/90 p-5 shadow-2xl backdrop-blur-sm" aria-labelledby="install-guide-title">
     <header>
-      <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-brand-red">Portala sempre con te</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-brand-blue">Portala sempre con te</p>
       <h2 id="install-guide-title" className="mt-1.5 text-lg font-semibold">Come installare la nostra app</h2>
       <p className="mt-1 text-xs leading-5 text-zinc-400">Con quale browser hai aperto Ciro Expo Barber?</p>
     </header>

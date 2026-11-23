@@ -37,7 +37,7 @@ export function AuthPage({
 
         <section className={cn("border border-white/10 bg-zinc-950/90 shadow-2xl backdrop-blur-sm", compact ? "rounded-[1.6rem] p-4" : "rounded-[2rem] p-6")}>
           <header className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-brand-red">Area clienti Ciro Expo Barber</p>
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-brand-blue">Area clienti Ciro Expo Barber</p>
             <h1 className={cn("font-semibold tracking-tight", compact ? "mt-1 text-2xl" : "mt-3 text-3xl")}>{title}</h1>
             <p className={cn("text-zinc-400", compact ? "mb-3 mt-1 text-xs leading-5" : "mb-7 mt-2 text-sm leading-6")}>{description}</p>
           </header>
