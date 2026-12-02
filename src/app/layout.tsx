@@ -10,6 +10,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  // Lets Next build absolute URLs for link previews (WhatsApp, social) instead of localhost.
+  metadataBase: new URL("https://ciroexpoapp.it"),
   title: { default: "Ciro Expo Barber", template: "%s · Ciro Expo Barber" },
   description: "Prenota da Ciro Expo Barber e scopri prodotti e servizi dedicati al tuo stile.",
   applicationName: "Ciro Expo Barber",

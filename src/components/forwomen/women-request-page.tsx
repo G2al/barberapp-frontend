@@ -37,15 +37,15 @@ const readableDate = (iso: string) =>
 
 export function buildWhatsappMessage(values: { name: string; surname: string; service: string; date: string; slot: string; time: string; message: string }) {
   const details = [
-    values.service && `â€¢ Servizio: ${values.service}`,
-    values.date && `â€¢ Giorno: ${readableDate(values.date)}`,
-    values.slot && `â€¢ Fascia: ${values.slot}`,
-    values.time && `â€¢ Orario preferito: ${values.time}`,
+    values.service && `• Servizio: ${values.service}`,
+    values.date && `• Giorno: ${readableDate(values.date)}`,
+    values.slot && `• Fascia: ${values.slot}`,
+    values.time && `• Orario preferito: ${values.time}`,
   ].filter(Boolean);
 
   return [
     `Ciao ${SALON_NAME}, sono ${values.name.trim()} ${values.surname.trim()}.`,
-    "Vorrei prenotare un appuntamento, c'Ã¨ disponibilitÃ ?",
+    "Vorrei prenotare un appuntamento, c'è disponibilità?",
     details.length ? `\n${details.join("\n")}` : "",
     `\n${values.message.trim()}`,
   ].filter(Boolean).join("\n");
@@ -56,6 +56,9 @@ const fieldClass =
 
 const formVariants: Variants = { hidden: {}, show: { transition: { staggerChildren: .055, delayChildren: .3 } } };
 const itemVariants: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: .4, ease: [.22, 1, .36, 1] } } };
+
+// iOS Safari gives date/time inputs an intrinsic min-width and centred text: reset both so they fit the card.
+const nativePickerClass = "block min-w-0 max-w-full appearance-none text-left [-webkit-appearance:none] [&::-webkit-date-and-time-value]:min-h-[1.5em] [&::-webkit-date-and-time-value]:text-left";
 
 export function WomenRequestPage() {
   const [name, setName] = useState("");
@@ -119,7 +122,7 @@ export function WomenRequestPage() {
             </motion.div>
 
             <motion.div variants={itemVariants}><Field label="Messaggio" required error={errors.message} shake={attempt}>
-              <textarea rows={4} className={cn(fieldClass, "resize-none py-3 leading-6", errors.message && "border-red-400/60")} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Es. capelli lunghi, vorrei ravvivare il coloreâ€¦" aria-invalid={!!errors.message} />
+              <textarea rows={4} className={cn(fieldClass, "resize-none py-3 leading-6", errors.message && "border-red-400/60")} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Es. capelli lunghi, vorrei ravvivare il colore…" aria-invalid={!!errors.message} />
             </Field></motion.div>
 
             <motion.div variants={itemVariants} className="pt-2">
@@ -128,7 +131,7 @@ export function WomenRequestPage() {
                 <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-zinc-400">Preferenze facoltative</span>
                 <span className="h-px flex-1 bg-white/10" />
               </div>
-              <p className="mt-2 text-center text-xs text-zinc-500">Se vuoi, indicaci giÃ  servizio, giorno e orario.</p>
+              <p className="mt-2 text-center text-xs text-zinc-500">Se vuoi, indicaci già servizio, giorno e orario.</p>
             </motion.div>
 
             <motion.div variants={itemVariants}>
@@ -137,7 +140,7 @@ export function WomenRequestPage() {
             </motion.div>
 
             <motion.div variants={itemVariants}><Field label="Giorno" optional>
-              <input type="date" min={todayIso()} className={cn(fieldClass, !date && "text-zinc-500")} value={date} onChange={(e) => setDate(e.target.value)} />
+              <input type="date" min={todayIso()} className={cn(fieldClass, nativePickerClass, !date && "text-zinc-500")} value={date} onChange={(e) => setDate(e.target.value)} />
             </Field></motion.div>
 
             <motion.div variants={itemVariants}>
@@ -157,7 +160,7 @@ export function WomenRequestPage() {
             </motion.div>
 
             <motion.div variants={itemVariants}><Field label="Orario preferito" optional>
-              <input type="time" className={cn(fieldClass, !time && "text-zinc-500")} value={time} onChange={(e) => setTime(e.target.value)} />
+              <input type="time" className={cn(fieldClass, nativePickerClass, !time && "text-zinc-500")} value={time} onChange={(e) => setTime(e.target.value)} />
             </Field></motion.div>
 
             <motion.div variants={itemVariants} className="relative">
@@ -169,7 +172,7 @@ export function WomenRequestPage() {
                 <span className="relative">Invia su WhatsApp</span>
               </motion.button>
             </motion.div>
-            <motion.p variants={itemVariants} className="text-center text-xs leading-5 text-zinc-500">Si aprirÃ  WhatsApp con il messaggio giÃ  pronto: ti basterÃ  premere invia.</motion.p>
+            <motion.p variants={itemVariants} className="text-center text-xs leading-5 text-zinc-500">Si aprirà WhatsApp con il messaggio già pronto: ti basterà premere invia.</motion.p>
           </motion.form>
         </motion.section>
 

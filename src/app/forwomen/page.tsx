@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Prenota da Ciro Expo Parrucchieri",
     description: "Richiedi il tuo appuntamento in pochi secondi su WhatsApp.",
-    images: ["/ciro-expo-women-logo.png"],
+    url: "/forwomen",
+    type: "website",
+    images: [{ url: "/ciro-expo-women-og.png", width: 600, height: 600, alt: "Ciro Expo Parrucchieri" }],
   },
 };
 
