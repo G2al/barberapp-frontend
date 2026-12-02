@@ -58,7 +58,8 @@ const formVariants: Variants = { hidden: {}, show: { transition: { staggerChildr
 const itemVariants: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: .4, ease: [.22, 1, .36, 1] } } };
 
 // iOS Safari gives date/time inputs an intrinsic min-width and centred text: reset both so they fit the card.
-const nativePickerClass = "block min-w-0 max-w-full appearance-none text-left [-webkit-appearance:none] [&::-webkit-date-and-time-value]:min-h-[1.5em] [&::-webkit-date-and-time-value]:text-left";
+// A fixed height + matching line-height keeps the value vertically centred (iOS otherwise pins it to the top).
+const nativePickerClass = "block h-12 min-w-0 max-w-full appearance-none py-0 text-left leading-[3rem] [-webkit-appearance:none] [&::-webkit-date-and-time-value]:m-0 [&::-webkit-date-and-time-value]:min-h-0 [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:leading-[3rem] [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit]:leading-[3rem]";
 
 export function WomenRequestPage() {
   const [name, setName] = useState("");
